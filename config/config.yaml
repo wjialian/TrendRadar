@@ -57,18 +57,14 @@ platforms:
   sources:
     - id: "wallstreetcn-hot"
       name: "华尔街见闻"
+    - id: "cls-hot"
+      name: "财联社热门"
     - id: "weibo"
       name: "微博"
     - id: "thepaper"
       name: "澎湃新闻"
-    - id: "toutiao"
-      name: "今日头条"
-    - id: "baidu"
-      name: "百度热搜"
     - id: "zhihu"
       name: "知乎"
-    - id: "cls-hot"
-      name: "财联社热门"
 
 
 
@@ -113,13 +109,42 @@ rss:
       name: "阮一峰的网络日志"
       url: "http://www.ruanyifeng.com/blog/atom.xml"
 
-    - id: "TechBuzz"
-      name: "TechBuzz 最新科技＆AI 新闻"
+    - id: "FT"
+      name: "FT 中文科技专题"
+      url: "https://ai.ftchinese.com/channel/rss.html"
+
+    - id: "huxiu"
+      name: "《虎嗅网》科技资讯"
+      url: "https://rss.huxiu.com/"
+
+    - id: "36kr"
+      name: "《36氪》商业科技报道"
+      url: "https://36kr.com/feed"
+
+    - id: "geekpark"
+      name: "《极客公园》科技趋势"
+      url: "https://www.geekpark.net/rss"
+
+    - id: "InfoQ"
+      name: "InfoQ 技术社区"
+      url: "https://xie.infoq.cn/latest"
+
+    - id: "techbuzz"
+      name: "techbuzz"
       url: "https://www.techbuzz.ai/api/rss/articles"
 
-    - id: "Ted Tschopp’s AI News"
-      name: "Ted Tschopp’s AI News（智能聚合资讯）"
+    - id: "tedt"
+      name: "tedt"
       url: "https://rss.tedt.org/"
+
+
+
+
+
+
+
+
+
 
 
 
@@ -428,7 +453,7 @@ ai_analysis:
                                       # GitHub Action 部署默认推送约 20 次（每小时推送一次）， 约 0.1 元/天
                                       # Docker 部署默认推送 48 次(每半小时推送一次)， 约 0.2 元/天
 
-  include_rss: false                # 是否包含 RSS 内容进行分析
+  include_rss: true                # 是否包含 RSS 内容进行分析
   
   include_standalone: true          # 是否将独立展示区数据纳入 AI 分析（只需上方 display 区的 standalone 配置了平台/RSS 即可）
 
@@ -447,7 +472,7 @@ ai_analysis:
 # 模型配置见上方 ai 配置段
 # ===============================================================
 ai_translation:
-  enabled: false                    # 是否启用翻译功能
+  enabled: true                    # 是否启用翻译功能
 
   # 翻译目标语言
   # 格式：自然语言描述
