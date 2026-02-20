@@ -41,7 +41,7 @@ app:
 # ===============================================================
 schedule:
   enabled: true                         # 是否启用调度系统
-  preset: "morning_evening"             # 预设模板名称（见上方说明）
+  preset: "office_hours"             # 预设模板名称（见上方说明）
 
 
 # ===============================================================
@@ -63,8 +63,6 @@ platforms:
       name: "微博"
     - id: "thepaper"
       name: "澎湃新闻"
-    - id: "zhihu"
-      name: "知乎"
 
 
 
@@ -118,16 +116,12 @@ rss:
       url: "https://rss.huxiu.com/"
 
     - id: "36kr"
-      name: "《36氪》商业科技报道"
+      name: "36氪"
       url: "https://36kr.com/feed"
 
     - id: "geekpark"
-      name: "《极客公园》科技趋势"
+      name: "极客公园"
       url: "https://www.geekpark.net/rss"
-
-    - id: "InfoQ"
-      name: "InfoQ 技术社区"
-      url: "https://xie.infoq.cn/latest"
 
     - id: "techbuzz"
       name: "techbuzz"
@@ -136,6 +130,24 @@ rss:
     - id: "tedt"
       name: "tedt"
       url: "https://rss.tedt.org/"
+
+    - id: "bestblogs1"
+      name: "bestblogs精选"
+      url: "https://www.bestblogs.dev/zh/feeds/rss?featured=y"
+
+    - id: "bestblogs2"
+      name: "bestblogs科技"
+      url: "https://www.bestblogs.dev/zh/feeds/rss?category=programming&type=article"
+
+    - id: "bestblogs3"
+      name: "bestblogs高分"
+      url: "https://www.bestblogs.dev/en/feeds/rss?category=ai&minScore=90"
+
+
+
+
+
+
 
 
 
@@ -184,7 +196,7 @@ report:
                                       # ⚠️ 开启调度系统后，此值会被当前时间段的 report_mode 覆盖
 
 
-  display_mode: "keyword"             # 分组维度: keyword | platform
+  display_mode: "platform"             # 分组维度: keyword | platform
                                       # keyword: 按关键词分组显示（默认）
                                       # platform: 按平台/来源分组显示
 
@@ -219,17 +231,17 @@ display:
     - new_items                       # 1️⃣ 新增热点区域
     - hotlist                       # 2️⃣ 热榜区域（关键词匹配）
     - rss                       # 3️⃣ RSS 订阅区域
-    - standalone                       # 4️⃣ 独立展示区
     - ai_analysis                       # 5️⃣ AI 分析区域
+    - standalone                       # 4️⃣ 独立展示区
   regions:
     new_items: true # 新增热点区域（含热榜新增 + RSS 新增）
     hotlist: true # 热榜区域（关键词匹配的热点新闻）
     rss: true # RSS 订阅区域
-    standalone: false # 独立展示区（完整热榜/RSS，不受关键词过滤）
     ai_analysis: true # AI 分析区域
+    standalone: false # 独立展示区（完整热榜/RSS，不受关键词过滤）
   standalone:
-    platforms: ["wallstreetcn-hot","weibo","thepaper","zhihu","toutiao","cls-hot"] # 热榜平台 ID 列表（如 ["zhihu", "weibo"]）
-    rss_feeds: ["人工智能","全球新闻","hacker-news","ruanyifeng","TechBuzz","Ted Tschopp’s AI News"] # RSS 源 ID 列表（如 ["hacker-news"]）
+    platforms: ["zhihu","toutiao"] # 热榜平台 ID 列表（如 ["zhihu", "weibo"]）
+    rss_feeds: ["人工智能","全球新闻","TechBuzz","Ted Tschopp’s AI News"] # RSS 源 ID 列表（如 ["hacker-news"]）
     max_items: 20                     # 每个源最多展示条数（0=不限制）
 
 
